@@ -17,6 +17,7 @@ App Store Connect points at these. They must keep resolving, with the legal text
 | `/privacy` · `/he/privacy` | Privacy policy | `privacy.html` · `he/privacy.html` |
 | `/terms` · `/he/terms` | Terms of use | `terms.html` · `he/terms.html` |
 | `/support` · `/he/support` | Support | `support.html` · `he/support.html` |
+| `/delete-account` · `/he/delete-account` | Account deletion — the **Google Play** Data safety "Delete account URL" (added 2026-12-07) | `delete-account.html` · `he/delete-account.html` |
 
 GitHub Pages serves `privacy.html` at `/privacy` (no extension, no redirect). That is why
 `astro.config.mjs` uses `build.format: 'preserve'` — `'directory'` would emit `privacy/index.html`
@@ -92,7 +93,7 @@ given commit of the private `gymon` repo (`git show <ref>:…`):
 
 - `app/src/locales/{en,he}/privacyPolicy.json`
 - `app/src/locales/{en,he}/termsOfService.json`
-- `app/src/locales/{en,he}/home.json` — only the in-app labels and the "what is / is not deleted" lists on the support page
+- `app/src/locales/{en,he}/home.json` — only the in-app labels and the "what is / is not deleted" lists on the support page (the delete-account page takes the labels and the "deleted" list; its "kept" list is in `src/copy.mjs`, because the app's is Apple-only)
 
 `GYMON_REPO` (default `../gymon`) and `GYMON_REF` (default `main`) override the source. Each page records
 the commit it was built from in `<meta name="source-commit">`. Only the home page, the support page glue,

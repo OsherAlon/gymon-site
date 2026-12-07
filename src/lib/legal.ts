@@ -11,7 +11,15 @@ import { source, type Lang } from './source';
 type Json = Record<string, any>;
 type Spec = { section: string; blocks: Record<string, any>[] }[];
 
-export type Page = 'index' | 'privacy' | 'terms' | 'support' | 'blog' | 'pricing' | `blog/${string}`;
+export type Page =
+  | 'index'
+  | 'privacy'
+  | 'terms'
+  | 'support'
+  | 'delete-account'
+  | 'blog'
+  | 'pricing'
+  | `blog/${string}`;
 
 // The blog index is a directory (`blog/index.html`, next to `blog/<slug>.html`),
 // so its URL carries the slash — `/blog` would be a 301 from GitHub Pages.
@@ -49,7 +57,10 @@ const paragraphs = (s: unknown, cls = '') =>
 
 /** Renders a document spec, and returns the key paths it used. */
 function renderDocument(json: Json, spec: Spec) {
-  const used = new Set(['pageTitle', 'lastUpdated']);
+  /* `translationNotice` (app, 2026-11): the app shows it only for es/ar/ru
+     (`legalTranslationNotice`); en and he are originals and never show it,
+     and this site serves en and he only. Accounted for, deliberately unrendered. */
+  const used = new Set(['pageTitle', 'lastUpdated', 'translationNotice']);
   const take = (path: string) => {
     used.add(path);
     return get(json, path);
@@ -118,11 +129,14 @@ ${(['privacy', 'terms', 'support', 'blog'] as const).filter((p) => BLOG_PUBLIC |
   return { title: 'Gymon', main };
 }
 
-export function supportPage(lang: Lang) {
-  const t = (copy as any)[lang].support;
+/**
+ * Fills `{profile} {settings} {deleteRow} {cta} {confirm}` in a step with the
+ * app's own labels (from `home.json`), so the steps say exactly what the
+ * screen shows. Shared by the support page and the delete-account page.
+ */
+function appLabels(lang: Lang) {
   const home = source[lang].home;
   const q = lang === 'he' ? ['"', '"'] : ['“', '”'];
-  // The app's own labels, so the steps say exactly what the screen shows.
   const labels = {
     profile: get(home, 'nav.profile'),
     settings: get(home, 'profile.settings'),
@@ -133,6 +147,12 @@ export function supportPage(lang: Lang) {
   const fill = (s: string) =>
     esc(s).replace(/\{(\w+)\}/g, (_, k) => `<b>${q[0]}${esc(get(labels, k))}${q[1]}</b>`);
   const del = (k: string) => get(home, `deleteAccountScreen.${k}`);
+  return { fill, del };
+}
+
+export function supportPage(lang: Lang) {
+  const t = (copy as any)[lang].support;
+  const { fill, del } = appLabels(lang);
   const ns = { privacy: source[lang].privacyPolicy.pageTitle, terms: source[lang].termsOfService.pageTitle };
 
   const main = `<h1>${esc(t.title)}</h1>
@@ -172,6 +192,7 @@ ${(del('kept') as string[]).map((s) => `<li>${esc(s)}</li>`).join('\n')}
 </ul>
 </div>
 <p>${esc(del('appleNote'))}</p>
+<p><a href="${urlFor(lang, 'delete-account')}">${esc(t.deleteWithoutApp)}</a></p>
 </section>
 
 <section id="documents">
@@ -179,6 +200,81 @@ ${(del('kept') as string[]).map((s) => `<li>${esc(s)}</li>`).join('\n')}
 <ul>
 <li><a href="${urlFor(lang, 'privacy')}">${esc(ns.privacy)}</a></li>
 <li><a href="${urlFor(lang, 'terms')}">${esc(ns.terms)}</a></li>
+</ul>
+</section>`;
+  return { title: `${t.title} · Gymon`, main };
+}
+
+/**
+ * gymon.app/delete-account — the "Delete account URL" for Google Play's Data
+ * safety form (Play Console Help, answer 13327111, read 2026-12-07). Same
+ * markup and classes as the support page; no new design.
+ *
+ * What it must show, per that page: the app or developer name as on the Play
+ * listing; the steps to request deletion; a way to request it without the
+ * app; what is deleted and what is kept, and for how long; any extra step
+ * (cancelling a subscription). The in-app steps reuse `support.deleteSteps`
+ * and the app's labels; the "deleted" list is the app's own
+ * (`deleteAccountScreen.deleted`), so the page and the screen cannot drift.
+ * The "kept" list is written here because the app's list is Apple-only.
+ */
+export function deleteAccountPage(lang: Lang) {
+  const all = (copy as any)[lang];
+  const t = all.deleteAccount;
+  const { fill, del } = appLabels(lang);
+  const li = (items: string[]) => items.map((s) => `<li>${rich(s)}</li>`).join('\n');
+
+  const main = `<h1>${esc(t.title)}</h1>
+<p>${rich(t.lead)}</p>
+
+<section id="in-app">
+<h2>${esc(t.inAppTitle)}</h2>
+<p>${esc(t.inAppLead)}</p>
+<ol>
+${(all.support.deleteSteps as string[]).map((s) => `<li>${fill(s)}</li>`).join('\n')}
+</ol>
+<p>${esc(t.inAppNote)}</p>
+</section>
+
+<section id="by-email">
+<h2>${esc(t.emailTitle)}</h2>
+<p>${esc(t.emailLead)}</p>
+<p class="email"><a href="mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(t.emailSubject)}">${SUPPORT_EMAIL}</a></p>
+<ul>
+${li(t.emailInclude)}
+</ul>
+${paragraphs(t.emailAfter)}
+</section>
+
+<section id="data">
+<h2>${esc(t.dataTitle)}</h2>
+<div class="sub">
+<h3>${esc(del('deletedTitle'))}</h3>
+<ul>
+${(del('deleted') as string[]).map((s) => `<li>${esc(s)}</li>`).join('\n')}
+</ul>
+</div>
+<div class="sub">
+<h3>${esc(del('keptTitle'))}</h3>
+<ul>
+${li(t.kept)}
+</ul>
+</div>
+</section>
+
+<section id="subscription">
+<h2>${esc(t.subscriptionTitle)}</h2>
+<p>${esc(t.subscriptionBody)}</p>
+<ul>
+${li(t.subscriptionSteps)}
+</ul>
+</section>
+
+<section id="documents">
+<h2>${esc(all.support.documentsTitle)}</h2>
+<ul>
+<li><a href="${urlFor(lang, 'privacy')}">${esc(source[lang].privacyPolicy.pageTitle)}</a></li>
+<li><a href="${urlFor(lang, 'support')}">${esc(all.nav.support)}</a></li>
 </ul>
 </section>`;
   return { title: `${t.title} · Gymon`, main };

@@ -27,13 +27,15 @@ export const privacyPolicy = [
     blocks: [
       { p: 'intro' },
       // Same order as the app's accordions, and load-bearing for the same
-      // reasons: `appleRelay` qualifies `registration`, and `notCollected`
-      // points back at `profile` and `healthKit`.
+      // reasons: `appleRelay` qualifies `registration`, `healthKit` says the
+      // Health Connect details are "in the next section" (`healthConnect`),
+      // and `notCollected` points back at `profile` and `healthKit`.
       { sub: 'registration' },
       { sub: 'appleRelay' },
       { sub: 'usage' },
       { sub: 'profile' },
       { sub: 'healthKit' },
+      { sub: 'healthConnect' },
       { sub: 'notCollected' },
     ],
   },

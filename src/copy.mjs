@@ -46,7 +46,7 @@ export const copy = {
       tagline: 'Gymon is an app for tracking personal workouts.',
       screenAlt: "The Gymon app's home screen: this week's workouts and today's steps.",
     },
-    nav: { home: 'Home', privacy: 'Privacy Policy', terms: 'Terms of Use', support: 'Support', blog: 'Blog', pricing: 'Pricing' },
+    nav: { home: 'Home', privacy: 'Privacy Policy', terms: 'Terms of Use', support: 'Support', 'delete-account': 'Delete account', blog: 'Blog', pricing: 'Pricing' },
     // Home "what's inside" marquee (2026-10-07). Feature cards, NOT testimonials: Gymon has no
     // users yet and invented reviews are prohibited. Every claim is checked against the shipped
     // app (gymon app/src + departments/legal/app_store_listing_draft.md). Data-driven, so real
@@ -137,7 +137,45 @@ export const copy = {
         'Tap {deleteRow}.',
         'The screen that opens lists what will and will not be deleted. Tap {cta}, then confirm with {confirm}.',
       ],
+      deleteWithoutApp: 'Deleting the account without the app, by email',
       documentsTitle: 'Documents',
+    },
+    // gymon.app/delete-account (Google Play "Delete account URL"; see deleteAccountPage in
+    // src/lib/legal.ts). Every statement is checked against the app and the privacy policy
+    // (app/src/locales/en/privacyPolicy.json `retention`, `payments`, `rights.howToday`) and
+    // the delete-account Edge Function. Legal department, 2026-12-07.
+    deleteAccount: {
+      title: 'Delete your Gymon account',
+      lead: 'This page explains how to delete an account in Gymon, the workout-tracking app developed by Osher Alon, and what happens to the data. An account can be deleted from inside the app, or without the app by email.',
+      inAppTitle: 'In the app',
+      inAppLead: 'On iPhone and on Android:',
+      inAppNote: 'The deletion takes effect immediately and cannot be undone.',
+      emailTitle: 'Without the app, by email',
+      emailLead: 'To delete the account without installing or opening the app, send an email from the address the account is registered with to:',
+      emailSubject: 'Delete my Gymon account',
+      emailInclude: [
+        'Subject: “Delete my Gymon account”.',
+        'The email address the account is registered with, if the request is sent from a different address — for example, when the account was opened with Sign in with Apple and the address was hidden (an address ending in privaterelay.appleid.com).',
+        'If a subscription was ever bought: a request to delete the subscription record kept by RevenueCat, the subscription service Gymon uses, as well (see below).',
+      ],
+      emailAfter:
+        'Each request is verified before anything is deleted, so that no one can delete another person’s account. A request sent from the address the account is registered with needs nothing more; for a request sent from another address, the reply will explain how to confirm it. The account is deleted, and a confirmation sent, within 30 days of the request.\nAn account that was never registered (used without an email address, Google or Apple) has no detail by which it can be found, so it cannot be deleted by email. It can be deleted only in the app, as above, before signing out or removing the app.',
+      dataTitle: 'What is deleted and what is kept',
+      kept: [
+        'Health data stays in Apple Health (iPhone) or Health Connect (Android). Gymon only reads it, with permission, on the device, and does not store it.',
+        'Messages and photos already sent to OpenAI for processing may be kept there for up to 30 days, under OpenAI’s policy.',
+        'Purchase records are kept by the store the purchase was made through (Apple or Google), under its own policy.',
+        'The subscription record at RevenueCat, which holds only an internal account number and purchase data, is not deleted automatically. It is deleted on request, at gymon.official@gmail.com.',
+        'For an account opened with Sign in with Apple and deleted from an Android device or by email, the link between the Apple account and Gymon stays in the Apple account. It can be removed in the Apple account settings, under Sign in with Apple.',
+        'Emails sent to the support address, including the deletion request, stay in the support mailbox, separately from the account.',
+      ],
+      subscriptionTitle: 'Cancelling a subscription',
+      subscriptionBody:
+        'Deleting the account, or removing the app, does not cancel an active subscription. A subscription is cancelled separately, with the store it was bought through — preferably before deleting the account:',
+      subscriptionSteps: [
+        'iPhone (App Store): Settings → your name → Subscriptions → Gymon → Cancel Subscription. Or at https://apps.apple.com/account/subscriptions',
+        'Android (Google Play): the Google Play app → profile picture → Payments & subscriptions → Subscriptions → Gymon → Cancel subscription. Or at https://play.google.com/store/account/subscriptions',
+      ],
     },
     notFound: { title: 'Page not found', body: 'This page does not exist.' },
     blog: {
@@ -258,7 +296,7 @@ export const copy = {
       tagline: 'Gymon היא אפליקציה למעקב אחר אימוני כושר אישיים.',
       screenAlt: 'מסך הבית באפליקציית Gymon: האימונים של השבוע והצעדים של היום.',
     },
-    nav: { home: 'דף הבית', privacy: 'מדיניות פרטיות', terms: 'תנאי שימוש', support: 'תמיכה', blog: 'בלוג', pricing: 'מחירים' },
+    nav: { home: 'דף הבית', privacy: 'מדיניות פרטיות', terms: 'תנאי שימוש', support: 'תמיכה', 'delete-account': 'מחיקת חשבון', blog: 'בלוג', pricing: 'מחירים' },
     cinematic: {
       tagline2: 'כל סט, מתועד.',
       cardHeading: 'תוכנית אישית, יומן ומאמן AI.',
@@ -331,7 +369,41 @@ export const copy = {
         'לחיצה על {deleteRow}.',
         'במסך שנפתח מופיע מה יימחק ומה לא. לחיצה על {cta}, ואז אישור ב{confirm}.',
       ],
+      deleteWithoutApp: 'מחיקת החשבון בלי האפליקציה, באימייל',
       documentsTitle: 'מסמכים',
+    },
+    deleteAccount: {
+      title: 'מחיקת חשבון Gymon',
+      lead: 'בדף הזה מוסבר איך מוחקים חשבון ב-Gymon, אפליקציית מעקב האימונים שפותחה על ידי אושר אלון (Osher Alon), ומה קורה למידע. אפשר למחוק את החשבון מתוך האפליקציה, או בלי האפליקציה, באימייל.',
+      inAppTitle: 'מתוך האפליקציה',
+      inAppLead: 'באייפון ובאנדרואיד:',
+      inAppNote: 'המחיקה מתבצעת מיד, ואי אפשר לבטל אותה.',
+      emailTitle: 'בלי האפליקציה, באימייל',
+      emailLead: 'כדי למחוק את החשבון בלי להתקין או לפתוח את האפליקציה, יש לשלוח אימייל מהכתובת שהחשבון רשום בה אל:',
+      emailSubject: 'מחיקת חשבון Gymon',
+      emailInclude: [
+        'נושא: "מחיקת חשבון Gymon".',
+        'כתובת האימייל שהחשבון רשום בה, אם הבקשה נשלחת מכתובת אחרת — למשל כשהחשבון נפתח עם "התחברות עם Apple" והכתובת הוסתרה (כתובת שמסתיימת ב-privaterelay.appleid.com).',
+        'אם נרכש אי פעם מנוי: בקשה למחוק גם את רשומת המנוי שנשמרת ב-RevenueCat, שירות המנויים ש-Gymon משתמשת בו (פירוט בהמשך).',
+      ],
+      emailAfter:
+        'כל בקשה נבדקת לפני שנמחק משהו, כדי שאי אפשר יהיה למחוק חשבון של מישהו אחר. בקשה שנשלחת מהכתובת שהחשבון רשום בה לא דורשת שום דבר נוסף; בבקשה מכתובת אחרת, התשובה תסביר איך לאשר אותה. החשבון נמחק, ונשלח אישור על כך, תוך 30 יום מהבקשה.\nחשבון שלא נרשם מעולם (שימוש בלי כתובת אימייל, Google או Apple) אין בו שום פרט שאפשר לאתר אותו לפיו, ולכן אי אפשר למחוק אותו באימייל. אפשר למחוק אותו רק מתוך האפליקציה, כמתואר למעלה, לפני יציאה מהחשבון או הסרת האפליקציה.',
+      dataTitle: 'מה נמחק ומה נשמר',
+      kept: [
+        'נתוני בריאות נשארים ב-Apple Health (באייפון) או ב-Health Connect (באנדרואיד). Gymon רק קוראת אותם, בהרשאה, במכשיר, ולא שומרת אותם.',
+        'הודעות ותמונות שכבר נשלחו לעיבוד אצל OpenAI עשויות להישמר שם עד 30 יום, לפי המדיניות של OpenAI.',
+        'רשומות הרכישה נשמרות אצל החנות שדרכה נעשתה הרכישה (Apple או Google), לפי המדיניות שלה.',
+        'רשומת המנוי ב-RevenueCat, שיש בה רק מספר חשבון פנימי ונתוני רכישה, לא נמחקת אוטומטית. היא נמחקת לפי בקשה, בכתובת gymon.official@gmail.com.',
+        'בחשבון שנפתח עם "התחברות עם Apple" ונמחק ממכשיר אנדרואיד או באימייל, הקישור בין חשבון ה-Apple ל-Gymon נשאר בחשבון ה-Apple. אפשר להסיר אותו בהגדרות חשבון ה-Apple, תחת "התחברות עם Apple".',
+        'אימיילים שנשלחו לכתובת התמיכה, כולל בקשת המחיקה, נשארים בתיבת התמיכה, בנפרד מהחשבון.',
+      ],
+      subscriptionTitle: 'ביטול מנוי',
+      subscriptionBody:
+        'מחיקת החשבון, או הסרת האפליקציה, לא מבטלת מנוי פעיל. ביטול המנוי נעשה בנפרד, מול החנות שדרכה נרכש — עדיף לפני מחיקת החשבון:',
+      subscriptionSteps: [
+        'אייפון (App Store): הגדרות ← השם בראש המסך ← מינויים ← Gymon ← ביטול המינוי. או בכתובת https://apps.apple.com/account/subscriptions',
+        'אנדרואיד (Google Play): אפליקציית Google Play ← תמונת הפרופיל ← תשלומים ומינויים ← מינויים ← Gymon ← ביטול המינוי. או בכתובת https://play.google.com/store/account/subscriptions',
+      ],
     },
     notFound: { title: 'הדף לא נמצא', body: 'הדף הזה לא קיים.' },
     blog: {

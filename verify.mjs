@@ -68,7 +68,10 @@ const fail = (msg) => {
   console.log(`  ✗ ${msg}`);
 };
 
-const pages = ['/', '/privacy', '/terms', '/support', '/he/', '/he/privacy', '/he/terms', '/he/support'];
+const pages = [
+  '/', '/privacy', '/terms', '/support', '/delete-account',
+  '/he/', '/he/privacy', '/he/terms', '/he/support', '/he/delete-account',
+];
 for (const path of pages) {
   const { status, html } = await load(path);
   const commit = html.match(/name="source-commit" content="(\w+)"/)?.[1];

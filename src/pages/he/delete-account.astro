@@ -1,0 +1,6 @@
+---
+import LegacyLayout from '@/layouts/LegacyLayout.astro';
+import { deleteAccountPage } from '@/lib/legal';
+const { title, main } = deleteAccountPage('he');
+---
+<LegacyLayout lang="he" page="delete-account" title={title} main={main} />
