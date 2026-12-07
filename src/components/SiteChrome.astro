@@ -32,7 +32,9 @@ interface Props {
 const { lang, page, otherHref, wide = false } = Astro.props;
 const t = (copy as any)[lang];
 const other: Lang = lang === 'en' ? 'he' : 'en';
-const navPages = ['privacy', 'terms', 'support'] as const;
+// 'delete-account': Google Play wants the deletion path "prominently featured and
+// easily discoverable" (Play Console Help, answer 13327111, read 2026-12-07).
+const navPages = ['privacy', 'terms', 'support', 'delete-account'] as const;
 const setLang = `try{localStorage.setItem('lang','${other}')}catch(e){}`;
 const inBlog = page === 'blog' || page.startsWith('blog/');
 ---
